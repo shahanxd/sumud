@@ -52,7 +52,7 @@ func hold_action(action: String, seconds: float, near: Callable, on_progress: Ca
 
 
 ## The adhan as a phase turn: a short sound-led transition inside one continuous day. No
-## recording exists yet (the founder records it), so today it is the colour phase moving
+## recording exists yet (it gets recorded by hand), so today it is the colour phase moving
 ## over `seconds` and the loops dipping; the hook is here so the recording drops in.
 func adhan(day: int, to_phase: String, seconds: float = 6.0) -> void:
 	Look.set_phase(day, to_phase, 0.5 if Day.bot_mode else seconds)

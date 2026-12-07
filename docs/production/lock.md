@@ -4,11 +4,11 @@ Everything that cannot change once production starts, in one list. Production st
 
 **Statuses.** LOCKED: decided by the founder, recorded in `docs/decisions.md`. PROPOSED: a recommendation waiting for the founder's yes or no. OPEN: a question that needs someone (the founder, the readers, the scholar, a test). **Priority.** P0 blocks the vertical slice; P1 blocks production of Days 2 to 10; P2 blocks launch.
 
-**What LOCKED means here.** Rows marked LOCKED are the founder's answers of 29 September (listed in `docs/HANDOFF.md` history and the design document's Decisions section, "your answers of 29 September are locked") or rows recorded in `docs/decisions.md`. Everything the design document says that the founder has not answered directly is PROPOSED until signed.
+**What LOCKED means here.** Rows marked LOCKED are the founder's answers of 29 September (listed in `docs/STATUS.md` history and the design document's Decisions section, "your answers of 29 September are locked") or rows recorded in `docs/decisions.md`. Everything the design document says that the founder has not answered directly is PROPOSED until signed.
 
 **1 October 2026, evening: the founder answered every row in chat** ("lock all", "p1 and p2 lock", with the changes written into the rows). Every P0 row is LOCKED except F-05 (eyes, to be picked on a style frame), F-07 (style frames, the founder picks), E-06 (readers, deferred) and G-02 (the friend, named later). Production has started.
 
-**How the founder locks a row.** Say "lock" (or change it) in chat or in a doc comment; the agent writes the row to `docs/decisions.md` with the date and changes its status here. "Go with your picks" locks every PROPOSED row as written.
+**Locking a row.** Once a row is decided it goes into `docs/decisions.md` with the date and its status changes here. "Go with the picks" locks every PROPOSED row as written.
 
 ## A. Vision and scope
 
@@ -56,8 +56,8 @@ Everything that cannot change once production starts, in one list. Production st
 | --- | --- | --- | --- | --- | --- | --- |
 | D-01 | Five spaces, three states | Beach, street, home and roof, school courtyard, harbour; before, siege, after | LOCKED |
 | D-05 | The coastal road | A connecting walk on Day 7, not a sixth space | LOCKED (1 Oct, founder) | P1 | Founder | story/world |
-| D-02 | Camera and screen direction | Screen right is where the day goes; background turns only at boundaries | LOCKED (1 Oct, founder) | P0 | Agent | story/world |
-| D-03 | A day is one continuous walk | Fades only at the day's edges; time moves on the adhan | LOCKED (1 Oct, founder) | P0 | Agent | design/feel |
+| D-02 | Camera and screen direction | Screen right is where the day goes; background turns only at boundaries | LOCKED (1 Oct, founder) | P0 | Dev | story/world |
+| D-03 | A day is one continuous walk | Fades only at the day's edges; time moves on the adhan | LOCKED (1 Oct, founder) | P0 | Dev | design/feel |
 | D-04 | Signs in the world | "مخبز أبو أحمد", "كشك الشاطئ" | OPEN | P2 | Readers | decisions |
 
 ## E. Faith and culture
@@ -80,11 +80,11 @@ Everything that cannot change once production starts, in one list. Production st
 | F-09 | Limits on AI generation | Never for Quran (text, or a licensed human reciter); never music or anything that imitates an instrument (E-01); never prompted on, trained on or traced from footage, photographs or likenesses of real Gazans or real victims; every generated asset is reviewed in-engine by the founder, culturally by the readers, and gets a `docs/rights.md` row naming the model; disclosed on Steam's AI content survey and on the store page as "some art and sound were made with generative AI tools and reviewed by people"; voices for characters only after the scholar's view on synthetic voices (G-02 to G-04) | LOCKED (1 Oct, founder) | P0 | Founder, readers, scholar | art/direction |
 | F-02 | Art base | Silhouettes with colour carried by light | LOCKED | P0 | Founder | decisions |
 | F-03 | Character method | Generated silhouette frames (image model, Canva route) for every character; the founder played the 1 October build and said "keep". The bone rig stays only as the fallback for anyone without frames | LOCKED (1 Oct, founder) | P0 | Founder | art/direction |
-| F-04 | An artist | No artist. The founder judges every asset in-engine; the agent produces all art through generation (Canva) and code. The artist brief stays on file in case that changes | LOCKED (1 Oct, founder) | P0 | Founder | art/artist-brief |
+| F-04 | An artist | No artist. All art is generated (Canva) or built in code, and every asset is judged in-engine by the founder. The artist brief stays on file in case that changes | LOCKED (1 Oct, founder) | P0 | Founder | art/artist-brief |
 | F-05 | Faces and eyes | Founder: "maybe, take inspiration from Limbo". Test Limbo-style eyes (two small pale lights, no colour, only on the player and only in dark scenes) against no eye-lights on the next style frame; the founder picks on the frame | PROPOSED (revised 1 Oct) | P0 | Founder (style frames) | art/direction |
 | F-06 | Layla's headscarf | Dusty blue: the one colour accent on Layla (`scarf_color` in `game/scenes/player.tscn` for the bone rig; the generated frames carry it as a tint on the scarf region, to be regenerated with the colour in the prompt). Custom by the readers when they exist | LOCKED (1 Oct, founder) | P0 | Founder, readers | art/direction |
-| F-07 | Style frames | Beach at the count, roof at maghrib, the dark street; generated from the art direction; thumbnails until the full file can be exported | OPEN (first drafts 1 Oct; the founder picks) | P0 | Agent, founder | art/style-frames |
-| F-08 | World | Code-built layout and light kept; surfaces, hero props and dressing from generated textures and silhouettes | LOCKED (1 Oct, founder) | P1 | Agent | art/direction |
+| F-07 | Style frames | Beach at the count, roof at maghrib, the dark street; generated from the art direction; thumbnails until the full file can be exported | OPEN (first drafts 1 Oct; the founder picks) | P0 | Dev, founder | art/style-frames |
+| F-08 | World | Code-built layout and light kept; surfaces, hero props and dressing from generated textures and silhouettes | LOCKED (1 Oct, founder) | P1 | Dev | art/direction |
 
 ## G. Audio
 
@@ -101,9 +101,9 @@ Everything that cannot change once production starts, in one list. Production st
 | ID | Decision | Answer | Status | P | Owner | Where |
 | --- | --- | --- | --- | --- | --- | --- |
 | H-01 | Verbs and inputs | Eight inputs; no new verbs after the lock | LOCKED (1 Oct, founder) | P0 | Founder | design/feel |
-| H-02 | Carry rules | As built, with per-character classes (a full jerrycan is two-handed for children) | LOCKED (1 Oct, founder) | P0 | Agent | design/feel |
-| H-03 | Feel targets | Coyote time, jump buffer, variable jump, landings, ledge grab, camera leading | LOCKED (1 Oct, founder) | P0 | Agent, founder tunes | design/feel |
-| H-04 | Readability rules | The world points, not the HUD; no objective text after the first minute | LOCKED (1 Oct, founder) | P0 | Agent | design/feel |
+| H-02 | Carry rules | As built, with per-character classes (a full jerrycan is two-handed for children) | LOCKED (1 Oct, founder) | P0 | Dev | design/feel |
+| H-03 | Feel targets | Coyote time, jump buffer, variable jump, landings, ledge grab, camera leading | LOCKED (1 Oct, founder) | P0 | Dev, founder tunes | design/feel |
+| H-04 | Readability rules | The world points, not the HUD; no objective text after the first minute | LOCKED (1 Oct, founder) | P0 | Dev | design/feel |
 | H-05 | Choices | Marks not branches; the callbacks table; one or two answer choices a day, never timed | LOCKED (1 Oct, founder) | P1 | Founder | beat-sheet |
 | H-06 | Timed moments | At most one a day (two on Day 3), none on Days 1, 7, 10; "own pace" for all | LOCKED (1 Oct, founder) | P1 | Founder | gdd |
 
@@ -112,9 +112,9 @@ Everything that cannot change once production starts, in one list. Production st
 | ID | Decision | Answer | Status | P | Owner | Where |
 | --- | --- | --- | --- | --- | --- | --- |
 | I-01 | Engine | Godot 4.7.2, GDScript; no engine upgrade during production without a test branch | LOCKED | P0 | Founder | decisions |
-| I-02 | Renderer and minimum machine | Forward+; the founder's laptop (Intel Iris Xe) at 1080p60 is the minimum | LOCKED (1 Oct, founder) | P0 | Agent | art/direction |
-| I-03 | Character tech | `AnimatedSprite2D` frames with per-frame hand points (follows F-03, generated frames) | LOCKED (1 Oct, founder) | P0 | Agent | art/direction |
-| I-04 | Day structure in code | One day scene made of connected spaces, driven by a data file per day | LOCKED (1 Oct, founder) | P0 | Agent | tech/codebase |
+| I-02 | Renderer and minimum machine | Forward+; the founder's laptop (Intel Iris Xe) at 1080p60 is the minimum | LOCKED (1 Oct, founder) | P0 | Dev | art/direction |
+| I-03 | Character tech | `AnimatedSprite2D` frames with per-frame hand points (follows F-03, generated frames) | LOCKED (1 Oct, founder) | P0 | Dev | art/direction |
+| I-04 | Day structure in code | One day scene made of connected spaces, driven by a data file per day | LOCKED (1 Oct, founder) | P0 | Dev | tech/codebase |
 | I-05 | Saves | JSON per slot with the notebook; Steam cloud later | LOCKED (1 Oct, founder) | P1 | Founder | gdd |
 | I-06 | Platforms | Windows and Linux (Steam Deck) at launch; macOS when a Mac tester exists; mobile later, Android first | LOCKED (1 Oct, founder) | P2 | Founder | gdd |
 
@@ -136,7 +136,7 @@ Everything that cannot change once production starts, in one list. Production st
 | K-03 | Charity | The War Child wording, a named charity with consent (Decision 5) | LOCKED (1 Oct, founder) | P2 | Founder | gdd |
 | K-04 | Steamworks | Pay the fee and onboard; Coming Soon page from the slice's frames; AI content survey filled in (F-09) | OPEN | P1 | Founder | gdd |
 | K-05 | Rating | PEGI 16 target, ESRB T; content warning written | LOCKED (1 Oct, founder) | P2 | Founder | gdd |
-| K-06 | Source of truth | The repository (`docs/`) is canonical for any agent; the Claude Doc is the founder's reading copy, kept in sync | LOCKED (1 Oct, founder) | P0 | Founder | HANDOFF |
+| K-06 | Source of truth | The repository (`docs/`) is canonical; the design doc is a reading copy, kept in sync | LOCKED (1 Oct, founder) | P0 | Founder | STATUS |
 
 ## What may still change during production
 

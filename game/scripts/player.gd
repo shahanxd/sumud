@@ -7,7 +7,7 @@ class_name Player
 ## Feel (docs/design/feel-and-readability.md): control answers the same frame, a short skid
 ## when turning at full run, coyote time off a ledge, a jump buffer before landing, a jump
 ## whose height follows how long the button is held, and a landing whose squash follows the
-## impact and the load. Every number is an export so the founder can tune in play; F3 shows
+## impact and the load. Every number is an export so it can be tuned in play; F3 shows
 ## them on screen (never in bots or shots: it only answers a real key press).
 
 ## A landing. `impact_speed` is the downward speed in px/s the frame before the feet touched.

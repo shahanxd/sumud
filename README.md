@@ -1,14 +1,14 @@
 # SUMUD
 
-A 2D narrative adventure about one family in Gaza, told over ten days. A game about staying.
+a 2d narrative adventure about one family in gaza, told over ten days. a game about staying.
 
-Made by shahanxd. Built in Godot 4.7.2. Start with `docs/HANDOFF.md`.
+made by shahanxd in godot 4.7.2. it's in production: day 1 and day 3 are playable in a first pass, the rest is being built day by day. where things stand right now is in [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Layout
 
 - `game/` the Godot project (open `game/project.godot`); tests and bots in `game/tests/`
 - `tools/` `check.sh` (run before every commit), `play.bat` and `play.ps1` (play on Windows), `setup_linux.sh`, `audio.py` (placeholder sound), `tatreez.py`
-- `docs/` everything else: `HANDOFF.md` is the entry point
+- `docs/` everything else, `STATUS.md` is the place to start
 - `bin/` the Godot binaries (not committed, see below)
 
 ## Setup on Windows

@@ -1,12 +1,12 @@
 # Codebase guide
 
-For an engineer or agent picking up SUMUD. The code is the first playable (the Day 1 sampler); much of it survives into production, some is replaced (marked below).
+For anyone picking up the SUMUD code. The code is the first playable (the Day 1 sampler); much of it survives into production, some is replaced (marked below).
 
 ## Run it
 
 - **Linux (the cloud container):** `bash tools/setup_linux.sh` fetches the Godot 4.7.2 binary into `bin/` if missing. `bash tools/check.sh` imports, then runs every test; it must print `check: all green` before any commit.
-- **Windows (the founder):** `tools\play.bat` or `tools\play.ps1`. They import first (a fresh clone has no `.godot/`; skipping the import gives "Could not find type Beat"), then run. Flags: `--own-pace`, `--photosensitive`, `--no-grade`.
-- **Render a frame (Linux, no GPU):** `xvfb-run -a -s "-screen 0 1920x1080x24" bin/Godot_v4.7.2-stable_linux.x86_64 --rendering-method gl_compatibility --rendering-driver opengl3 --path game res://tests/shot_scene.tscn -- --scene=res://scenes/beach.tscn --phase=dusk --kite --no-hud --out=/tmp/x.png --frames=170` (also `--pos=x,y`, `--shots=a.png@60,b.png@200`). `res://tests/shot_main.tscn` renders the real start of the game through `main.tscn` at the founder's window size (1920x1010); **look at that before handing any build over**. `res://tests/shot_figures.tscn -- --out=/tmp/sheet.png` renders the character pose sheet.
+- **Windows (my machine):** `tools\play.bat` or `tools\play.ps1`. They import first (a fresh clone has no `.godot/`; skipping the import gives "Could not find type Beat"), then run. Flags: `--own-pace`, `--photosensitive`, `--no-grade`.
+- **Render a frame (Linux, no GPU):** `xvfb-run -a -s "-screen 0 1920x1080x24" bin/Godot_v4.7.2-stable_linux.x86_64 --rendering-method gl_compatibility --rendering-driver opengl3 --path game res://tests/shot_scene.tscn -- --scene=res://scenes/beach.tscn --phase=dusk --kite --no-hud --out=/tmp/x.png --frames=170` (also `--pos=x,y`, `--shots=a.png@60,b.png@200`). `res://tests/shot_main.tscn` renders the real start of the game through `main.tscn` at my laptop's window size (1920x1010); **look at that before handing any build over**. `res://tests/shot_figures.tscn -- --out=/tmp/sheet.png` renders the character pose sheet.
 
 ## Layout
 
@@ -23,7 +23,7 @@ game/                  Godot project (open game/project.godot)
   assets/              audio (synthesised placeholders), fonts (Amiri, Noto Naskh Arabic, OFL), tatreez
   tests/               unit tests, bots, render scenes
 tools/                 check.sh, play.bat/.ps1, setup_linux.sh, audio.py (placeholder sound synth), tatreez.py
-docs/                  see docs/HANDOFF.md
+docs/                  see docs/STATUS.md
 bin/                   Godot binaries (not committed)
 ```
 
@@ -72,5 +72,5 @@ A beat is a scene whose root extends `Beat` (`core/beat.gd`), which emits `finis
 - `main.tscn` must hold only `Main` and the title layer. A stale `Camera2D` and full-screen `ColorRect`s there once froze the camera and covered the sky; `test_core` now asserts it and `camera_rig.gd` calls `make_current()`.
 - Stairs in `home.tscn` zigzag with one-way wells in the floors above; a flight's foot must be reachable on foot. `bot_home` walks the route.
 - `bot_driver` must stop its loops and wait a frame before `quit()`, or Godot reports leaked resources at exit.
-- The cloud container reaches GitHub and package registries only. Renders need `xvfb-run` and the compatibility renderer; the founder's machine runs Forward+ on Vulkan, so check lights and shaders there too.
-- Export templates are 1.3 GB; the founder exports on Windows (`bin\Godot_v4.7.2-stable_win64_console.exe --headless --path game --export-release "Windows Desktop"`). Ask before any GitHub release.
+- The cloud container reaches GitHub and package registries only. Renders need `xvfb-run` and the compatibility renderer; my machine runs Forward+ on Vulkan, so check lights and shaders there too.
+- Export templates are 1.3 GB; I export on Windows (`bin\Godot_v4.7.2-stable_win64_console.exe --headless --path game --export-release "Windows Desktop"`). Ask before any GitHub release.

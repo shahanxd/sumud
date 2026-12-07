@@ -2,7 +2,7 @@ extends Node
 ## Autoload "Look". The per-day colour budget from game/data/palette.json. Beats put their
 ## sky ColorRect in group "sky", their sea Polygon2D in group "sea" and one CanvasModulate
 ## in group "ambient"; set_phase() tweens all of them, plus the sun, the haze, the stars and
-## the print pass. Everything is driven by one JSON file the founder can tune.
+## the print pass. Everything is driven by one JSON file, tune it there.
 
 const PALETTE_PATH := "res://data/palette.json"
 const COLOR_KEYS := ["sky_top", "sky_horizon", "sea", "haze", "ambient", "sun_color", "tint", "ground"]

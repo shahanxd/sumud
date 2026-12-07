@@ -1,6 +1,6 @@
 # Decisions
 
-Founder decisions, with the date. The design document holds the reasoning; this file is the record.
+Every decision, with the date. The design document has the reasoning; this is just the record.
 
 | Date | Decision | Notes |
 | --- | --- | --- |
@@ -33,9 +33,9 @@ Founder decisions, with the date. The design document holds the reasoning; this 
 | 2026-09-30 | AI-generated textures, sounds or art are not used, even as placeholders or style targets; people make the assets (recorded, filmed, drawn) | restates the design document; lock F-01 |
 | 2026-09-30 | Characters to be made by performance (rotoscoped silhouettes), an artist's cut-out rig, or an improved code rig, chosen by an animation test | proposed; lock F-03 |
 | 2026-09-30 | References: Silksong (hand-made motion, feel), Life is Strange (quiet moments, lived-in rooms), The Kite Runner (a child's city at kite height) | lock A-05 |
-| 2026-09-30 | The repository's `docs/` is the source of truth for any agent; the Claude Doc is the founder's reading copy | lock K-06 |
+| 2026-09-30 | The repository's `docs/` is the source of truth; the design doc is a reading copy kept in sync | lock K-06 |
 | 2026-10-01 | AI generation allowed for art, textures, props, animation frames, sound effects and ambience ("ai generation allowed, go ahead make it good"); reverses the 30 September rule | lock F-01; limits proposed in F-09: no AI Quran, no AI music, nothing from real Gazans' footage or likeness, review, rights rows, Steam disclosure |
-| 2026-10-01 | Commit after every batch and update HANDOFF.md in the same commit, so the project can be handed to another agent at any time | founder's instruction |
+| 2026-10-01 | Commit after every batch and update STATUS.md in the same commit, so the state of the project is always written down | |
 | 2026-10-01 | The playable's characters and hero props are generated images extracted through Canva previews and keyed by tools/roto.py; the bone rig stays as the fallback for anyone without frames | lock F-03 still PROPOSED for the founder to confirm by playing; method D in docs/art/direction.md |
 
 | 2026-10-01 | The founder answered the whole lock register in chat: every PROPOSED row locked as written except the changes below ("lock all", "p1 and p2 lock") | lock.md, all rows |
@@ -51,5 +51,5 @@ Founder decisions, with the date. The design document holds the reasoning; this 
 | 2026-10-01 | Budget as proposed, no ceiling given; Canva for images ("canva doing good") | lock K-02, F-01 |
 | 2026-10-01 | Generated world sound is in the game: 22 files from ElevenLabs (`tools/eleven.py`, prompts in `game/assets/audio/generated.json`); drone, rumble, ringing and the friend's placeholder stay synthesised. Free-tier output is non-commercial, so the files are drafts until the account is paid and they are regenerated | lock G-01; rights.md |
 | 2026-10-01 | Day 1 is rebuilt scene by scene from `docs/story/day1-script.md` as eight beats on the three existing spaces (inherited scenes); the sampler's strike, water run and night street become Day 3 and Day 4 placeholders | lock A-06, I-04 (continuous day scene still to come); day_runner.gd DAYS |
-| 2026-10-01 | Day 3 script drafted (`docs/story/day3-script.md`) and its eight beats scaffolded; the founder paused the project at the end of 1 October with Day 1 complete in first pass and Day 3 in progress; next session resumes from `docs/HANDOFF.md` | pipeline stage 5 |
-| 2026-10-01 | Day 3 first pass complete: eight beats, bots of 30, 39, 54, 23, 50, 37, 27 checks; `tools/check.sh` all green at the pause with the Day 1 flow at 223 and the Day 3 flow at 275 checks; the flow now fails if any bot dies without reporting | HANDOFF "PAUSED" paragraph |
+| 2026-10-01 | Day 3 script drafted (`docs/story/day3-script.md`) and its eight beats scaffolded; the founder paused the project at the end of 1 October with Day 1 complete in first pass and Day 3 in progress; next session resumes from `docs/STATUS.md` | pipeline stage 5 |
+| 2026-10-01 | Day 3 first pass complete: eight beats, bots of 30, 39, 54, 23, 50, 37, 27 checks; `tools/check.sh` all green at the pause with the Day 1 flow at 223 and the Day 3 flow at 275 checks; the flow now fails if any bot dies without reporting | STATUS.md, "Paused" |
